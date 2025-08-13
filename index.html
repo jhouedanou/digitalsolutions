@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Département Solutions Digitales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            overflow: hidden;
+            color: white;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 255, 255, 0.1);
+            display: none;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-header {
+            background: linear-gradient(135deg, #0066cc, #004499);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .slide-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(135deg, #0066cc, #004499);
+            clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+        }
+
+        .slide-content {
+            flex: 1;
+            padding: 3rem;
+            overflow-y: auto;
+            color: #f0f0f0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #66ccff;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #66ccff;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .team-member {
+            background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #444;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 204, 255, 0.2);
+            border-color: #0066cc;
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0066cc, #004499);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #66ccff;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            text-align: center;
+            color: #ccc;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .project-item {
+            background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-left: 4px solid #0066cc;
+            transition: all 0.3s ease;
+        }
+
+        .project-item:hover {
+            transform: translateX(5px);
+            border-left-color: #66ccff;
+            box-shadow: 0 10px 30px rgba(102, 204, 255, 0.1);
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #66ccff;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .project-detail {
+            background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border: 1px solid #444;
+        }
+
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0066cc, #004499);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #f0f0f0;
+        }
+
+        .features-list li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #66ccff;
+            font-size: 0.8rem;
+        }
+
+        .value-prop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: #0066cc;
+            box-shadow: 0 15px 35px rgba(102, 204, 255, 0.2);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0066cc, #004499);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin: 0 auto 1rem;
+        }
+
+        .value-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #66ccff;
+            margin-bottom: 1rem;
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(102, 204, 255, 0.2);
+            border: 1px solid #0066cc;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #66ccff;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: #0066cc;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 204, 255, 0.3);
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+            border: 1px solid #444;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #1a4b66, #2d5a7a);
+            border-left: 4px solid #66ccff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border: 1px solid #0066cc;
+        }
+
+        .website-link {
+            color: #66ccff;
+            text-decoration: none;
+            border-bottom: 1px dashed #66ccff;
+            transition: all 0.3s ease;
+        }
+
+        .website-link:hover {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tech-tag {
+            background: #0066cc;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Présentation du Département -->
+        <div class="slide active">
+            <div class="slide-header">
+                <div class="slide-counter">1/4</div>
+                <h1>Département Solutions Digitales</h1>
+                <p class="subtitle">Innovation • Expertise • Excellence</p>
+            </div>
+            <div class="slide-content">
+                <div class="highlight-box">
+                    <h3>🎯 Notre Mission</h3>
+                    <p>Développer des solutions digitales innovantes et sur-mesure pour répondre aux besoins stratégiques de l'entreprise et de ses partenaires.</p>
+                </div>
+                
+                <h2>👥 Équipe</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">JH</div>
+                        <div class="member-name">Jean Luc Houédanou</div>
+                        <div class="member-role">Directeur Solutions Digitales</div>
+                        <ul class="features-list">
+                            <li>Architecture & stratégie digitale</li>
+                            <li>Gestion de projets complexes</li>
+                            <li>Leadership technique</li>
+                            <li>Innovation & R&D</li>
+                        </ul>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-avatar">UK</div>
+                        <div class="member-name">Ulrich Kouamé</div>
+                        <div class="member-role">Développeur Full Stack</div>
+                        <ul class="features-list">
+                            <li>Développement web & backend</li>
+                            <li>APIs & microservices</li>
+                            <li>Base de données</li>
+                            <li>DevOps & déploiement</li>
+                        </ul>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-avatar">EM</div>
+                        <div class="member-name">Emmanuel</div>
+                        <div class="member-role">Développeur Mobile</div>
+                        <ul class="features-list">
+                            <li>Applications iOS & Android</li>
+                            <li>React Native & Flutter</li>
+                            <li>UX/UI mobile</li>
+                            <li>Optimisation performance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Liste des Projets -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-counter">2/4</div>
+                <h1>Portfolio de Projets</h1>
+                <p class="subtitle">Solutions développées par notre équipe</p>
+            </div>
+            <div class="slide-content">
+                <h2>🚀 Projets Réalisés</h2>
+                
+                <div class="projects-grid">
+                    <div class="project-item">
+                        <div class="project-title">📱 Avegoot</div>
+                        <div class="project-description">Plateforme de reconditionnement de smartphones professionnels</div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-title">🎓 Plateforme de Stages Branongo</div>
+                        <div class="project-description">Système de gestion et mise en relation pour stages étudiants</div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-title">🍽️ Dinor</div>
+                        <div class="project-description">Solution de restauration et livraison</div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-title">🌐 Castel Afrique</div>
+                        <div class="project-description">Site web corporate du groupe</div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-title">🌐 Bralico</div>
+                        <div class="project-description">Site web institutionnel</div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-title">🌐 Bramalio</div>
+                        <div class="project-description">Plateforme web corporate</div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-title">🌐 Castel Angola</div>
+                        <div class="project-description">Site web filiale Angola</div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-title">🔄 Refonte Sites Web</div>
+                        <div class="project-description">Modernisation et optimisation des sites existants</div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-title">📱 Application Dinor</div>
+                        <div class="project-description">App mobile - <a href="https://www.dinorapp.com" class="website-link" target="_blank">www.dinorapp.com</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Détails des Projets Principaux -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-counter">3/4</div>
+                <h1>Projets en Détail</h1>
+                <p class="subtitle">Focus sur nos réalisations majeures</p>
+            </div>
+            <div class="slide-content">
+                <div class="project-detail">
+                    <div class="project-icon">📱</div>
+                    <h3>Avegoot - Reconditionnement Smartphones</h3>
+                    <ul class="features-list">
+                        <li>Plateforme e-commerce complète</li>
+                        <li>Système d'évaluation automatisé des appareils</li>
+                        <li>Gestion des stocks et logistique</li>
+                        <li>Interface d'administration avancée</li>
+                        <li>Intégration paiements sécurisés</li>
+                    </ul>
+                    <div class="tech-stack">
+                        <span class="tech-tag">PHP/Laravel</span>
+                        <span class="tech-tag">Vue.js</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Stripe</span>
+                    </div>
+                </div>
+
+                <div class="project-detail">
+                    <div class="project-icon">🎓</div>
+                    <h3>Plateforme Stages Branongo</h3>
+                    <ul class="features-list">
+                        <li>Portail étudiants avec recherche avancée</li>
+                        <li>Interface entreprises pour publication d'offres</li>
+                        <li>Système de matching intelligent</li>
+                        <li>Gestion complète des candidatures</li>
+                        <li>Tableau de bord statistiques</li>
+                    </ul>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">Docker</span>
+                    </div>
+                </div>
+
+                <div class="project-detail">
+                    <div class="project-icon">🍽️</div>
+                    <h3>Dinor - Application Restaurant</h3>
+                    <p><strong>Site :</strong> <a href="https://www.dinorapp.com" class="website-link" target="_blank">www.dinorapp.com</a></p>
+                    <ul class="features-list">
+                        <li>Application mobile native (iOS/Android)</li>
+                        <li>Commande en ligne et livraison</li>
+                        <li>Système de paiement intégré</li>
+                        <li>Gestion des restaurants partenaires</li>
+                        <li>Tracking en temps réel des commandes</li>
+                    </ul>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React Native</span>
+                        <span class="tech-tag">Firebase</span>
+                        <span class="tech-tag">Stripe</span>
+                        <span class="tech-tag">Google Maps</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Proposition de Valeur -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-counter">4/4</div>
+                <h1>Notre Proposition de Valeur</h1>
+                <p class="subtitle">Ce qui nous distingue</p>
+            </div>
+            <div class="slide-content">
+                <div class="value-prop-grid">
+                    <div class="value-card">
+                        <div class="value-icon">⭐</div>
+                        <div class="value-title">Taux de Satisfaction Élevé</div>
+                        <p>Approche centrée utilisateur, livraisons conformes aux attentes, suivi post-déploiement et amélioration continue.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <div class="value-icon">🔄</div>
+                        <div class="value-title">Flexibilité</div>
+                        <p>Adaptation rapide aux changements de besoins, méthodologie agile, solutions évolutives et modulaires.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <div class="value-icon">⚡</div>
+                        <div class="value-title">Réactivité</div>
+                        <p>Équipe dédiée, processus optimisés, communication transparente et résolution rapide des problématiques.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>🎯 Nos Points Forts</h3>
+                    <div class="projects-grid">
+                        <div class="project-item">
+                            <div class="project-title">🔧 Expertise Technique</div>
+                            <div class="project-description">Maîtrise des technologies modernes et des meilleures pratiques de développement</div>
+                        </div>
+                        <div class="project-item">
+                            <div class="project-title">📊 Approche Data-Driven</div>
+                            <div class="project-description">Décisions basées sur l'analyse et les métriques de performance</div>
+                        </div>
+                        <div class="project-item">
+                            <div class="project-title">🚀 Innovation Continue</div>
+                            <div class="project-description">Veille technologique active et intégration des dernières innovations</div>
+                        </div>
+                        <div class="project-item">
+                            <div class="project-title">🤝 Collaboration Étroite</div>
+                            <div class="project-description">Travail en partenariat avec les équipes métier pour des solutions optimales</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>📈 Résultats Concrets</h3>
+                    <ul class="features-list">
+                        <li>Livraison de tous les projets dans les délais impartis</li>
+                        <li>Solutions scalables supportant la croissance business</li>
+                        <li>Réduction des coûts opérationnels grâce à l'automatisation</li>
+                        <li>Amélioration de l'expérience utilisateur sur tous les projets</li>
+                        <li>Architecture robuste garantissant la stabilité et la sécurité</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="previousSlide()">❮ Précédent</button>
+        <button class="nav-btn" onclick="nextSlide()">Suivant ❯</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Navigation au clavier
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        // Navigation tactile
+        let startX = 0;
+        let endX = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].clientX;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            endX = e.changedTouches[0].clientX;
+            if (startX - endX > 50) nextSlide();
+            if (endX - startX > 50) previousSlide();
+        });
+    </script>
+</body>
+</html>
